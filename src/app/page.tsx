@@ -1,9 +1,12 @@
 'use client';
 
 import { useAudioContext } from '@/app/hooks/useAudioContext';
+import { FileUpload } from './components/FileUpload';
+import { useAudioStore } from './stores/audioStore';
 
 export default function Home() {
   const { isReady, error } = useAudioContext();
+  const audioFile = useAudioStore(state => state.audioFile);
 
   return (
     <main>
@@ -12,11 +15,10 @@ export default function Home() {
 
       <div style={{ marginTop: '1.5rem' }}>
         {error && <p style={{ color: 'red' }}>Error: {error}</p>}
-        {!error && (
-          <p style={{ color: 'green' }}>
-            AudioContext: {isReady ? '✅ Ready' : '⏳ Initializing...'}
-          </p>
-        )}
+
+        {!error && isReady && <FileUpload />}
+
+        {audioFile.file && <p>✅ Loaded: {audioFile.file.name}</p>}
       </div>
     </main>
   );

@@ -53,6 +53,10 @@ interface AppState {
   trackMixer: TrackMixer;
 }
 
+interface AppActions {
+  setAudioFile: (file: File) => void;
+}
+
 const initialState: AppState = {
   audioFile: {
     file: null,
@@ -89,4 +93,14 @@ const initialState: AppState = {
   },
 };
 
-export const useAudioStore = create<AppState>(() => initialState);
+export const useAudioStore = create<AppState & AppActions>((set) => ({
+  ...initialState,
+  setAudioFile: (file: File) => {
+    set(state => ({
+      audioFile: {
+        ...state.audioFile,
+        file,
+      }
+    }));
+  },
+}));
