@@ -6,7 +6,6 @@ import { audioService } from '@/app/services/audioService';
 
 export function usePlayback() {
   const buffer = useAudioStore(state => state.audioFile.buffer);
-  const currentTime = useAudioStore(state => state.playback.currentTime);
   const isPlaying = useAudioStore(state => state.playback.isPlaying);
   const setIsPlaying = useAudioStore(state => state.setIsPlaying);
   const setCurrentTime = useAudioStore(state => state.setCurrentTime);
@@ -18,6 +17,7 @@ export function usePlayback() {
     if (!buffer) return;
 
     const source = audioService.createBufferSource();
+    const currentTime = useAudioStore.getState().playback.currentTime;
     source.buffer = buffer;
     source.connect(audioService.getContext().destination);
     source.start(0, currentTime);
@@ -30,13 +30,15 @@ export function usePlayback() {
     sourceRef.current = source;
     startTimeRef.current = audioService.getCurrentTime() - currentTime;
     setIsPlaying(true);
-  }, [buffer, currentTime, setIsPlaying, setCurrentTime]);
+  }, [buffer, setIsPlaying, setCurrentTime]);
 
   const pause = useCallback(() => {
     if (!sourceRef.current) return;
 
     const elapsed = audioService.getCurrentTime() - startTimeRef.current;
+    
     setCurrentTime(elapsed);
+    sourceRef.current.onended = null;
     sourceRef.current.stop();
     sourceRef.current = null;
     setIsPlaying(false);
