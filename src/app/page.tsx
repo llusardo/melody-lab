@@ -4,6 +4,7 @@ import { useAudioContext } from '@/app/hooks/useAudioContext';
 import { FileUpload } from './components/FileUpload';
 import { useAudioStore } from './stores/audioStore';
 import { useAudioDecoder } from './hooks/useAudioDecoder';
+import { Waveform } from './components/Waveform';
 
 export default function Home() {
   const { isReady, error } = useAudioContext();
@@ -19,6 +20,8 @@ export default function Home() {
         {error && <p style={{ color: 'red' }}>Error: {error}</p>}
 
         {!error && isReady && <FileUpload />}
+
+        {audioFile.buffer && <Waveform />}
 
               {audioFile.buffer && (
         <p>✅ Decoded: {audioFile.file?.name} — {Math.round(audioFile.duration)}s</p>
