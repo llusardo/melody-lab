@@ -56,6 +56,8 @@ interface AppState {
 interface AppActions {
   setAudioFile: (file: File) => void;
   setAudioBuffer: (buffer: AudioBuffer, duration: number, sampleRate: number) => void;
+  setIsPlaying: (isPlaying: boolean) => void;
+  setCurrentTime: (time: number) => void;
 }
 
 const initialState: AppState = {
@@ -112,6 +114,16 @@ export const useAudioStore = create<AppState & AppActions>((set) => ({
         duration,
         sampleRate,
       }
+    }));
+  },
+  setIsPlaying: (isPlaying: boolean) => {
+    set(state => ({
+      playback: { ...state.playback, isPlaying }
+    }));
+  },
+  setCurrentTime: (time: number) => {
+    set(state => ({
+      playback: { ...state.playback, currentTime: time }
     }));
   },
 }));

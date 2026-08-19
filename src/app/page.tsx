@@ -5,6 +5,7 @@ import { FileUpload } from './components/FileUpload';
 import { useAudioStore } from './stores/audioStore';
 import { useAudioDecoder } from './hooks/useAudioDecoder';
 import { Waveform } from './components/Waveform';
+import { PlaybackControls } from './components/Controls/PlaybackControls';
 
 export default function Home() {
   const { isReady, error } = useAudioContext();
@@ -22,6 +23,8 @@ export default function Home() {
         {!error && isReady && <FileUpload />}
 
         {audioFile.buffer && <Waveform />}
+
+        {audioFile.buffer && <PlaybackControls />}
 
               {audioFile.buffer && (
         <p>✅ Decoded: {audioFile.file?.name} — {Math.round(audioFile.duration)}s</p>
