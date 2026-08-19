@@ -55,6 +55,7 @@ interface AppState {
 
 interface AppActions {
   setAudioFile: (file: File) => void;
+  setAudioBuffer: (buffer: AudioBuffer, duration: number, sampleRate: number) => void;
 }
 
 const initialState: AppState = {
@@ -100,6 +101,16 @@ export const useAudioStore = create<AppState & AppActions>((set) => ({
       audioFile: {
         ...state.audioFile,
         file,
+      }
+    }));
+  },
+  setAudioBuffer: (buffer: AudioBuffer, duration: number, sampleRate: number) => {
+    set(state => ({
+      audioFile: {
+        ...state.audioFile,
+        buffer,
+        duration,
+        sampleRate,
       }
     }));
   },

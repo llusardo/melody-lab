@@ -3,10 +3,12 @@
 import { useAudioContext } from '@/app/hooks/useAudioContext';
 import { FileUpload } from './components/FileUpload';
 import { useAudioStore } from './stores/audioStore';
+import { useAudioDecoder } from './hooks/useAudioDecoder';
 
 export default function Home() {
   const { isReady, error } = useAudioContext();
   const audioFile = useAudioStore(state => state.audioFile);
+  const audioDecoder = useAudioDecoder();
 
   return (
     <main>
@@ -18,7 +20,9 @@ export default function Home() {
 
         {!error && isReady && <FileUpload />}
 
-        {audioFile.file && <p>✅ Loaded: {audioFile.file.name}</p>}
+              {audioFile.buffer && (
+        <p>✅ Decoded: {audioFile.file?.name} — {Math.round(audioFile.duration)}s</p>
+      )}
       </div>
     </main>
   );
